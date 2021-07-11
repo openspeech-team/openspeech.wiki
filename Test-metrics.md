@@ -51,12 +51,12 @@
 
 
 ```python
-DUMMY_TARGETS1 = torch.LongTensor([
+targets = torch.LongTensor([
     [6, 6, 4, 6, 5, 1, 0, 0],
     [6, 6, 4, 6, 5, 1, 0, 0],
     [6, 6, 4, 6, 5, 1, 0, 0],
 ])
-DUMMY_TARGETS2 = torch.LongTensor([
+y_hats = torch.LongTensor([
     [9, 5, 4, 6, 5, 5, 1, 0, 0],
     [5, 7, 4, 6, 7, 7, 1, 0, 0],
     [6, 6, 4, 6, 5, 5, 1, 0, 0],
