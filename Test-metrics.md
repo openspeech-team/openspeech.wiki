@@ -1,78 +1,147 @@
 # Metrics
 
-### Example labels
-- test_libri_labels
+We conducted a test to check whether character error rate and word error rate were working properly.  
+We will explain with examples in the order of LibriSpeech, AISHELL-1, and KsponSpeech.  
 
-|number|unit|id|
-|:---:|:---:|:---:|
-|0|< pad >|0|
-|1|< eos >|1|
-|2|< sos >|2|
-|3|< blank >|3|
-|4| |4|
-|5|A|5|
-|6|B|6|
-|7|C|7|
-|8|D|8|
-|9|E|9|
-|10|F|10|
+## LibriSpeech 
+### Labels
 
-- test_aishell_labels
 
-|number|unit|id|
-|:---:|:---:|:---:|
-|0|< pad >|0|
-|1|< eos >|1|
-|2|< sos >|2|
-|3|< blank >|3|
-|4| |4|
-|5|在|5|
-|6|是|6|
-|7|中|7|
-|8|了|8|
-|9|人|9|
-|10|上|10|
-
-- test_kspon_labels
-
-|number|unit|id|
-|:---:|:---:|:---:|
-|0|< pad >|0|
-|1|< eos >|1|
-|2|< sos >|2|
-|3|< blank >|3|
-|4| |4|
-|5|.|5|
-|6|그|6|
-|7|이|7|
-|8|는|8|
-|9|아|9|
-|10|가|10|
-
+|unit|id|
+|:---:|:---:|
+|< pad >|0|
+|< eos >|1|
+|< sos >|2|
+|< blank >|3|
+| |4|
+|A|5|
+|D|6|
+|E|7|
+|H|8|
+|I|9|
+|O|10|
+|R|11|
+|S|12|
+|T|13|
+|W|14|
+|Y|15|
+|?|16|
 
 ```python
-targets = torch.LongTensor([
-    [6, 6, 4, 6, 5, 1, 0, 0],
-    [6, 6, 4, 6, 5, 1, 0, 0],
-    [6, 6, 4, 6, 5, 1, 0, 0],
-])
-y_hats = torch.LongTensor([
-    [9, 5, 4, 6, 5, 5, 1, 0, 0],
-    [5, 7, 4, 6, 7, 7, 1, 0, 0],
-    [6, 6, 4, 6, 5, 5, 1, 0, 0],
-])
+TARGET = "How is the weather today?"
+PREDICTION = "How are the weather today?"
 ```
 
-## CharacterErrorRate
-dist, length = 3, 4  
-dist, length = 4, 4  
-dist, length = 1, 4  
+### Character Error Rate
+When you calculate character error rate, you should calculate after removing all spaces.   
+So target becomes "Howistheweathertoday?", and the prediction becomes "Howaretheweathertoday?".
 
-**cer** = total_dist / total_length = 8 / 12 = 0.666
+The distance between target and prediction is 3.  
+The length of target sequence is 21.  
 
-## WordErrorRate
-dist, length = 2, 2  
-dist, length = 2, 2  
-dist, length = 1, 2    
+**CER** = distance / length = 3 / 21 = 0.14
 
-**wer** = total_dist / total_length = 5 / 6 = 0.833
+### Word Error Rate
+Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
+
+For example,   
+"How is the weather today?" -> "How", "is", "the", "weather", "today?" -> "A", "B", "C", "D", "E"  
+"How are the weather today?" -> "How", "are", "the", "weather", "today?" -> "A", "F", "C", "D", "E"  
+
+The distance between target and prediction is 1.  
+The length of target sequence is 5.  
+
+**WER** = distance / length = 1 / 5 = 0.2   
+
+  
+  
+## AISHELL-1 
+### Labels
+
+|unit|id|
+|:---:|:---:|
+|< pad >|0|
+|< eos >|1|
+|< sos >|2|
+|< blank >|3|
+| |4|
+|今|5|
+|天|6|
+|气|7|
+|怎|8|
+|么|9|
+|样|10|
+|?|11|
+
+```python
+TARGET = "今天天气怎么样?"
+PREDICTION = "今天天气怎样?"
+```
+
+### Character Error Rate
+When you calculate character error rate, you should calculate after removing all spaces.   
+So target becomes "今天天气怎么样?", and the prediction becomes "今天天气怎样?".
+
+The distance between target and prediction is 1.  
+The length of target sequence is 8.  
+
+**CER** = distance / length = 1 / 8 = 0.12
+
+### Word Error Rate
+Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
+
+For example,   
+"今天天气怎么样?" -> "今天天气怎么样?" -> "A"  
+"今天天气怎样?" -> "今天天气怎样?" -> "B"  
+
+The distance between target and prediction is 1.  
+The length of target sequence is 1.  
+
+**WER** = distance / length = 1 / 1 = 1    
+  
+
+## KsponSpeech
+### Labels
+
+
+|unit|id|
+|:---:|:---:|
+|< pad >|0|
+|< eos >|1|
+|< sos >|2|
+|< blank >|3|
+| |4|
+|오|5|
+|늘|6|
+|날|7|
+|씨|8|
+|는|9|
+|어|10|
+|때|11|
+|?|12|
+
+```python
+TARGET = "오늘 날씨는 어때?"
+PREDICTION = "오늘 날씨는?"
+```
+
+### Character Error Rate
+When you calculate character error rate, you should calculate after removing all spaces.   
+So target becomes "오늘날씨는어때?", and the prediction becomes "오늘날씨는?".
+
+The distance between target and prediction is 2.  
+The length of target sequence is 8.  
+
+**CER** = distance / length = 2 / 8 = 0.25
+
+### Word Error Rate
+Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
+
+For example,   
+"오늘 날씨는 어때?" -> "오늘", "날씨는", "어때?" -> "A", "B", "C"  
+"오늘 날씨는?" -> "오늘", "날씨는?" -> "A", "D"   
+
+The distance between target and prediction is 2.  
+The length of target sequence is 3.  
+
+**WER** = distance / length = 2 / 3 = 0.66   
