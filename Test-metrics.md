@@ -97,7 +97,7 @@ For example,
 The distance between target and prediction is 1.  
 The length of target sequence is 1.  
 
-**WER** = distance / length = 1 / 1 = 1    
+**WER** = distance / length = 1 / 1 = 1.0      
   
 
 ## KsponSpeech
