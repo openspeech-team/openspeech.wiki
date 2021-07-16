@@ -33,6 +33,7 @@ PREDICTION = "How are the weather today?"
 ```
 
 ### Character Error Rate
+---
 When you calculate character error rate, you should calculate after removing all spaces.   
 So target becomes "Howistheweathertoday?", and the prediction becomes "Howaretheweathertoday?".
 
@@ -42,6 +43,7 @@ The length of target sequence is 21.
 **CER** = distance / length = 3 / 21 = 0.14
 
 ### Word Error Rate
+---
 Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
 
 For example,   
@@ -79,6 +81,7 @@ PREDICTION = "今天天气怎样?"
 ```
 
 ### Character Error Rate
+---
 When you calculate character error rate, you should calculate after removing all spaces.   
 So target becomes "今天天气怎么样?", and the prediction becomes "今天天气怎样?".
 
@@ -88,6 +91,7 @@ The length of target sequence is 8.
 **CER** = distance / length = 1 / 8 = 0.12
 
 ### Word Error Rate
+---
 Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
 
 For example,   
@@ -126,6 +130,7 @@ PREDICTION = "오늘 날씨는?"
 ```
 
 ### Character Error Rate
+---
 When you calculate character error rate, you should calculate after removing all spaces.   
 So target becomes "오늘날씨는어때?", and the prediction becomes "오늘날씨는?".
 
@@ -135,6 +140,7 @@ The length of target sequence is 8.
 **CER** = distance / length = 2 / 8 = 0.25
 
 ### Word Error Rate
+---
 Levenshtein package only accepts string. So, we use the split function to separate each word by space, and convert one cut word into ASCII code.  
 
 For example,   
